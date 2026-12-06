@@ -20,6 +20,7 @@ other Subsonic / OpenSubsonic music servers.
 - Optional transcoding quality (original, 320/192/128/96 kbps) for slow
   connections.
 
+
 ## Build
 
 Requires the Sailfish SDK with the `SailfishOS-5.1.0.11-aarch64` target:

@@ -270,88 +270,93 @@
 <context>
     <name>HomePage</name>
     <message>
-        <location filename="../qml/pages/HomePage.qml" line="47"/>
-        <location filename="../qml/pages/HomePage.qml" line="93"/>
-        <location filename="../qml/pages/HomePage.qml" line="150"/>
+        <location filename="../qml/pages/HomePage.qml" line="49"/>
+        <location filename="../qml/pages/HomePage.qml" line="95"/>
+        <location filename="../qml/pages/HomePage.qml" line="152"/>
         <source>Albums</source>
         <translation>Álbumes</translation>
     </message>
     <message>
-        <location filename="../qml/pages/HomePage.qml" line="81"/>
+        <location filename="../qml/pages/HomePage.qml" line="83"/>
         <source>Refresh</source>
         <translation>Actualizar</translation>
     </message>
     <message>
-        <location filename="../qml/pages/HomePage.qml" line="85"/>
+        <location filename="../qml/pages/HomePage.qml" line="87"/>
         <source>Search</source>
         <translation>Buscar</translation>
     </message>
     <message>
-        <location filename="../qml/pages/HomePage.qml" line="89"/>
-        <location filename="../qml/pages/HomePage.qml" line="148"/>
+        <location filename="../qml/pages/HomePage.qml" line="91"/>
+        <location filename="../qml/pages/HomePage.qml" line="150"/>
         <source>Artists</source>
         <translation>Artistas</translation>
     </message>
     <message>
-        <location filename="../qml/pages/HomePage.qml" line="97"/>
-        <location filename="../qml/pages/HomePage.qml" line="152"/>
+        <location filename="../qml/pages/HomePage.qml" line="99"/>
+        <location filename="../qml/pages/HomePage.qml" line="154"/>
         <source>Songs</source>
         <translation>Canciones</translation>
     </message>
     <message>
-        <location filename="../qml/pages/HomePage.qml" line="101"/>
-        <location filename="../qml/pages/HomePage.qml" line="154"/>
+        <location filename="../qml/pages/HomePage.qml" line="103"/>
+        <location filename="../qml/pages/HomePage.qml" line="156"/>
         <source>Playlists</source>
         <translation>Listas</translation>
     </message>
     <message>
-        <location filename="../qml/pages/HomePage.qml" line="105"/>
-        <location filename="../qml/pages/HomePage.qml" line="156"/>
+        <location filename="../qml/pages/HomePage.qml" line="107"/>
+        <location filename="../qml/pages/HomePage.qml" line="158"/>
         <source>Favourites</source>
         <translation>Favoritos</translation>
     </message>
     <message>
-        <location filename="../qml/pages/HomePage.qml" line="109"/>
+        <location filename="../qml/pages/HomePage.qml" line="111"/>
         <source>Shuffle random songs</source>
         <translation>Aleatorio entre todas</translation>
     </message>
     <message>
-        <location filename="../qml/pages/HomePage.qml" line="113"/>
+        <location filename="../qml/pages/HomePage.qml" line="115"/>
         <source>Now playing</source>
         <translation>Reproduciendo</translation>
     </message>
     <message>
-        <location filename="../qml/pages/HomePage.qml" line="118"/>
+        <location filename="../qml/pages/HomePage.qml" line="120"/>
         <source>Settings</source>
         <translation>Ajustes</translation>
     </message>
     <message>
-        <location filename="../qml/pages/HomePage.qml" line="122"/>
+        <location filename="../qml/pages/HomePage.qml" line="124"/>
         <source>Log out</source>
         <translation>Cerrar sesión</translation>
     </message>
     <message>
-        <location filename="../qml/pages/HomePage.qml" line="133"/>
+        <location filename="../qml/pages/HomePage.qml" line="135"/>
         <source>Navidrome</source>
         <translation>Navidrome</translation>
     </message>
     <message>
-        <location filename="../qml/pages/HomePage.qml" line="211"/>
+        <location filename="../qml/pages/HomePage.qml" line="160"/>
+        <source>Random</source>
+        <translation type="unfinished">Aleatorios</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/HomePage.qml" line="215"/>
         <source>Retry</source>
         <translation>Reintentar</translation>
     </message>
     <message>
-        <location filename="../qml/pages/HomePage.qml" line="217"/>
+        <location filename="../qml/pages/HomePage.qml" line="221"/>
         <source>Recently added</source>
         <translation>Añadidos recientemente</translation>
     </message>
     <message>
-        <location filename="../qml/pages/HomePage.qml" line="234"/>
+        <location filename="../qml/pages/HomePage.qml" line="238"/>
         <source>Recently played</source>
         <translation>Reproducidos recientemente</translation>
     </message>
     <message>
-        <location filename="../qml/pages/HomePage.qml" line="255"/>
+        <location filename="../qml/pages/HomePage.qml" line="259"/>
         <source>Your library is empty or has not been scanned yet.</source>
         <translation>Tu biblioteca está vacía o aún no se ha escaneado.</translation>
     </message>
