@@ -1,0 +1,11 @@
+*.o
+moc_*
+Makefile
+.qmake.stash
+RPMS/
+.sfdk/
+.run/
+harbour-nautilus
+translations/*.qm
+translations/harbour-nautilus.ts
+*.user

@@ -1,0 +1,15 @@
+[Desktop Entry]
+Type=Application
+X-Nemo-Application-Type=silica-qt5
+Icon=harbour-nautilus
+Exec=harbour-nautilus
+Name=Nautilus
+Name[es]=Nautilus
+Comment=Stream your Navidrome music library
+Comment[es]=Escucha tu biblioteca musical de Navidrome
+Categories=AudioVideo;Player;
+
+[X-Sailjail]
+OrganizationName=org.hensip
+ApplicationName=harbour-nautilus
+Permissions=Internet;Audio;
