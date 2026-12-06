@@ -226,6 +226,40 @@ int runSelfTest(NavidromeClient &client, const QString &server,
     }
     out << "SELFTEST stream type=" << contentType << " bytes=" << bytes << "\n";
 
+    // Exercise the real audio pipeline with the first random song.
+    QVariantList queue;
+    queue.append(randomSongs.first());
+    QString audioTitle = randomSongs.first().toMap().value(QStringLiteral("title")).toString();
+    client.playSongs(queue, 0, false);
+    bool playing = false;
+    qint64 position = 0;
+    QEventLoop audioLoop;
+    QTimer audioTimer;
+    audioTimer.setInterval(500);
+    QTimer audioTimeout;
+    audioTimeout.setSingleShot(true);
+    audioTimeout.setInterval(20000);
+    QObject::connect(&audioTimer, &QTimer::timeout, &audioLoop, [&]() {
+        if (client.audioState() == 1 && client.audioPosition() > 0) {
+            playing = true;
+            position = client.audioPosition();
+            audioLoop.quit();
+        }
+    });
+    QObject::connect(&audioTimeout, &QTimer::timeout, &audioLoop, [&]() {
+        audioLoop.quit();
+    });
+    audioTimer.start();
+    audioTimeout.start();
+    audioLoop.exec();
+    client.stopAudio();
+    if (!playing) {
+        out << "SELFTEST audio FAILED state=" << client.audioState()
+            << " error=" << client.audioErrorText() << "\n";
+    } else {
+        out << "SELFTEST audio playing pos=" << position << " title=" << audioTitle << "\n";
+    }
+
     out << "SELFTEST PASSED\n";
     return 0;
 }

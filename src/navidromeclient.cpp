@@ -3,6 +3,7 @@
 #include <QDBusConnection>
 #include <QDBusInterface>
 #include <QDBusPendingCall>
+#include <QCoreApplication>
 #include <QCryptographicHash>
 #include <QDateTime>
 #include <QDir>
@@ -41,11 +42,6 @@ QVariantList asList(const QVariant &value)
     if (value.type() == QVariant::List)
         return value.toList();
     return QVariantList() << value;
-}
-
-QVariantMap asMap(const QVariant &value)
-{
-    return value.toMap();
 }
 
 void shuffleList(QVariantList &list)
