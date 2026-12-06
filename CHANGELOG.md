@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1
+
+- Random shortcut on the home screen.
+
 ## 0.1.0
 
 - Initial release.

@@ -41,7 +41,9 @@ Page {
     }
 
     function openKind(kind) {
-        if (kind === "artists")
+        if (kind === "random")
+            page.playRandom()
+        else if (kind === "artists")
             pageStack.push(Qt.resolvedUrl("ArtistsPage.qml"))
         else if (kind === "albums")
             pageStack.push(Qt.resolvedUrl("AlbumsPage.qml"), { pageTitle: qsTr("Albums") })
@@ -154,7 +156,9 @@ Page {
                         { label: qsTr("Playlists"), icon: "image://theme/icon-m-media-playlists",
                           kind: "playlists" },
                         { label: qsTr("Favourites"), icon: "image://theme/icon-m-favorite",
-                          kind: "favorites" }
+                          kind: "favorites" },
+                        { label: qsTr("Random"), icon: "image://theme/icon-m-shuffle",
+                          kind: "random" }
                     ]
 
                     delegate: BackgroundItem {

@@ -1,6 +1,6 @@
 Name:       harbour-nautilus
 Summary:    Navidrome music streaming client
-Version:    0.1.0
+Version:    0.1.1
 Release:    1
 License:    MIT
 URL:        https://github.com/hensip/harbour-nautilus
