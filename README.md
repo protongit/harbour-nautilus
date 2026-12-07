@@ -63,3 +63,5 @@ sailjail sandbox. No other permissions are required.
 ## Licence
 
 MIT. See `LICENSE`.
+
+Source: <https://github.com/protongit/harbour-nautilus>

@@ -3,7 +3,7 @@ Summary:    Navidrome music streaming client
 Version:    0.1.3
 Release:    1
 License:    MIT
-URL:        https://github.com/hensip/harbour-nautilus
+URL:        https://github.com/protongit/harbour-nautilus
 Source0:    %{name}-%{version}.tar.bz2
 Requires:   sailfishsilica-qt5 >= 0.10.9
 Requires:   qt5-qtmultimedia
@@ -29,11 +29,11 @@ Categories:
  - AudioVideo
  - Player
 Custom:
- Repo: https://github.com/hensip/harbour-nautilus
-PackageIcon: https://raw.githubusercontent.com/hensip/harbour-nautilus/main/icons/256x256/harbour-nautilus.png
+ Repo: https://github.com/protongit/harbour-nautilus
+PackageIcon: https://raw.githubusercontent.com/protongit/harbour-nautilus/main/icons/256x256/harbour-nautilus.png
 Links:
- Homepage: https://github.com/hensip/harbour-nautilus
- Bugtracker: https://github.com/hensip/harbour-nautilus/issues
+ Homepage: https://github.com/protongit/harbour-nautilus
+ Bugtracker: https://github.com/protongit/harbour-nautilus/issues
 %endif
 
 %prep
