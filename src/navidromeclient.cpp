@@ -102,6 +102,9 @@ NavidromeClient::NavidromeClient(QObject *parent)
     connect(m_audio, &QMediaPlayer::durationChanged, this, [this]() {
         emit audioDurationChanged();
     });
+    connect(m_audio, &QMediaPlayer::volumeChanged, this, [this](int) {
+        emit volumeChanged();
+    });
     connect(m_audio, &QMediaPlayer::mediaStatusChanged, this, [this](QMediaPlayer::MediaStatus status) {
         if (status != QMediaPlayer::EndOfMedia || !audioActive())
             return;
@@ -965,6 +968,18 @@ void NavidromeClient::playQueueIndex(int index, qint64 startMs)
     loadQueueIndex(index, startMs);
 }
 
+void NavidromeClient::playAudio()
+{
+    if (audioActive() && m_audio->state() != QMediaPlayer::PlayingState)
+        m_audio->play();
+}
+
+void NavidromeClient::pauseAudio()
+{
+    if (audioActive() && m_audio->state() == QMediaPlayer::PlayingState)
+        m_audio->pause();
+}
+
 void NavidromeClient::toggleAudio()
 {
     if (!audioActive())
@@ -1006,20 +1021,39 @@ void NavidromeClient::previousAudio()
         return;
     if (m_audio->position() > 3000) {
         m_audio->setPosition(0);
+        emit audioSeeked(0);
         return;
     }
     if (m_queueIndex > 0)
         loadQueueIndex(m_queueIndex - 1);
     else if (m_repeatMode == 1)
         loadQueueIndex(m_queue.size() - 1);
-    else
+    else {
         m_audio->setPosition(0);
+        emit audioSeeked(0);
+    }
 }
 
 void NavidromeClient::seekAudio(qint64 positionMs)
 {
-    if (audioActive())
-        m_audio->setPosition(positionMs);
+    if (!audioActive())
+        return;
+    m_audio->setPosition(positionMs);
+    emit audioSeeked(positionMs);
+}
+
+void NavidromeClient::setVolume(int value)
+{
+    value = qBound(0, value, 100);
+    if (m_audio->volume() == value)
+        return;
+    m_audio->setVolume(value);
+}
+
+void NavidromeClient::setShuffle(bool value)
+{
+    if (m_shuffle != value)
+        toggleShuffle();
 }
 
 void NavidromeClient::toggleShuffle()
@@ -1033,6 +1067,16 @@ void NavidromeClient::toggleShuffle()
 void NavidromeClient::cycleRepeat()
 {
     m_repeatMode = (m_repeatMode + 1) % 3;
+    saveSetting(QStringLiteral("repeatMode"), m_repeatMode);
+    emit repeatModeChanged();
+}
+
+void NavidromeClient::setRepeatMode(int mode)
+{
+    mode = qBound(0, mode, 2);
+    if (m_repeatMode == mode)
+        return;
+    m_repeatMode = mode;
     saveSetting(QStringLiteral("repeatMode"), m_repeatMode);
     emit repeatModeChanged();
 }

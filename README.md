@@ -17,6 +17,9 @@ other Subsonic / OpenSubsonic music servers.
   is covered. Shuffle, repeat (off/all/one), previous/next, seek and star the
   current track.
 - Lock-screen cover with play/pause and next controls.
+- MPRIS2 support: the current track and play/pause/next/previous/seek/shuffle
+  controls are visible to Sailfish and to watch bridges such as
+  harbour-amazfish (Garmin).
 - Optional transcoding quality (original, 320/192/128/96 kbps) for slow
   connections.
 

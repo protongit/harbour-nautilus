@@ -1,12 +1,13 @@
 Name:       harbour-nautilus
 Summary:    Navidrome music streaming client
-Version:    0.1.1
+Version:    0.1.2
 Release:    1
 License:    MIT
 URL:        https://github.com/hensip/harbour-nautilus
 Source0:    %{name}-%{version}.tar.bz2
 Requires:   sailfishsilica-qt5 >= 0.10.9
 Requires:   qt5-qtmultimedia
+Requires:   qml(Amber.Mpris)
 BuildRequires:  pkgconfig(sailfishapp) >= 1.0.2
 BuildRequires:  pkgconfig(Qt5Core)
 BuildRequires:  pkgconfig(Qt5Qml)

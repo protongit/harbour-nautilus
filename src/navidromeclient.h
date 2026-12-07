@@ -47,6 +47,7 @@ class NavidromeClient : public QObject
     Q_PROPERTY(int audioQueueLength READ audioQueueLength NOTIFY audioQueueChanged)
     Q_PROPERTY(bool shuffle READ shuffle NOTIFY shuffleChanged)
     Q_PROPERTY(int repeatMode READ repeatMode NOTIFY repeatModeChanged)
+    Q_PROPERTY(int volume READ volume WRITE setVolume NOTIFY volumeChanged)
     Q_PROPERTY(QString audioErrorText READ audioErrorText NOTIFY audioError)
 
 public:
@@ -90,12 +91,16 @@ public:
 
     // Playback. The queue is a list of normalized song maps.
     Q_INVOKABLE void playSongs(const QVariantList &songs, int index, bool shuffle);
+    Q_INVOKABLE void playAudio();
+    Q_INVOKABLE void pauseAudio();
     Q_INVOKABLE void toggleAudio();
     Q_INVOKABLE void stopAudio();
     Q_INVOKABLE void nextAudio();
     Q_INVOKABLE void previousAudio();
     Q_INVOKABLE void seekAudio(qint64 positionMs);
+    Q_INVOKABLE void setShuffle(bool value);
     Q_INVOKABLE void toggleShuffle();
+    Q_INVOKABLE void setRepeatMode(int mode);
     Q_INVOKABLE void cycleRepeat();
     Q_INVOKABLE void toggleStarCurrent();
 
@@ -115,6 +120,8 @@ public:
     int audioQueueLength() const;
     bool shuffle() const;
     int repeatMode() const;
+    int volume() const { return m_audio->volume(); }
+    void setVolume(int value);
     QString audioErrorText() const { return m_audioErrorText; }
 
     // C++ request used by the selftest.
@@ -136,6 +143,8 @@ signals:
     void audioQueueChanged();
     void shuffleChanged();
     void repeatModeChanged();
+    void volumeChanged();
+    void audioSeeked(qint64 position);
     void audioError(const QString &message);
 
 private:

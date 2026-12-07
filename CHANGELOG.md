@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.2
+
+- Expose the player over MPRIS so Sailfish and smartwatch bridges such as
+  harbour-amazfish (Garmin) can show the current track and control playback.
+
 ## 0.1.1
 
 - Random shortcut on the home screen.
