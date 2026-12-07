@@ -23,6 +23,14 @@ other Subsonic / OpenSubsonic music servers.
 - Optional transcoding quality (original, 320/192/128/96 kbps) for slow
   connections.
 
+## Smartwatch (Garmin / Amazfish)
+
+Nautilus publishes a standard MPRIS2 player on the session bus. With
+[harbour-amazfish](https://github.com/Amazfish/harbour-amazfish) the Garmin
+music widget shows the current title, artist and album, and its play/pause,
+next and previous buttons control Nautilus. Start playback in Nautilus at
+least once after installing an update so the old app instance is replaced.
+
 
 ## Build
 
