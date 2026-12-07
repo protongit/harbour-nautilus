@@ -2,6 +2,8 @@
 #include <QTranslator>
 #include <QLocale>
 #include <QDir>
+#include <QTimer>
+#include <QVariantMap>
 
 #include <sailfishapp.h>
 
@@ -61,6 +63,7 @@ int main(int argc, char *argv[])
 
     bool doQmlCheck = false;
     bool doSelfTest = false;
+    bool doMprisTest = false;
     QString testServer;
     QString testUser;
     QString testPass;
@@ -69,6 +72,8 @@ int main(int argc, char *argv[])
         const QString argument = QString::fromLocal8Bit(argv[i]);
         if (argument == QStringLiteral("--qmlcheck")) {
             doQmlCheck = true;
+        } else if (argument == QStringLiteral("--mpris-test")) {
+            doMprisTest = true;
         } else if (argument == QStringLiteral("--selftest")) {
             doSelfTest = true;
             if (i + 1 < argc)
@@ -112,6 +117,43 @@ int main(int argc, char *argv[])
         for (const QQmlError &error : view->errors())
             QTextStream(stderr) << error.toString() << "\n";
         return 1;
+    }
+
+    if (doMprisTest) {
+        // Diagnostic: instantiate the QML root (and its MprisPlayer), restore
+        // the stored session, play one random track and keep running so an
+        // external MPRIS client can inspect/control it. Do not show a window.
+        QTimer poll;
+        poll.setInterval(500);
+        bool started = false;
+        QObject::connect(&poll, &QTimer::timeout, [&]() {
+            if (started || !client.ready())
+                return;
+            started = true;
+            QTextStream(stdout) << "MPRISTEST ready server=" << client.serverUrl() << "\n";
+            QVariantMap params;
+            params.insert(QStringLiteral("size"), 1);
+            client.requestJson(QStringLiteral("getRandomSongs"), params,
+                               [&client](const QString &error, const QVariantMap &data) {
+                if (!error.isEmpty()) {
+                    QTextStream(stdout) << "MPRISTEST random failed: " << error << "\n";
+                    return;
+                }
+                const QVariantList songs = data.value(QStringLiteral("randomSongs"))
+                                               .toMap().value(QStringLiteral("song")).toList();
+                if (songs.isEmpty()) {
+                    QTextStream(stdout) << "MPRISTEST no songs\n";
+                    return;
+                }
+                client.playSongs(songs, 0, false);
+                QTextStream(stdout) << "MPRISTEST playing: "
+                                    << songs.first().toMap().value(QStringLiteral("title")).toString()
+                                    << "\n";
+            });
+        });
+        poll.start();
+        QTimer::singleShot(45000, app.data(), &QCoreApplication::quit);
+        return app->exec();
     }
 
     view->show();

@@ -58,7 +58,7 @@ ApplicationWindow {
                 metaData.contributingArtist = []
                 metaData.artUrl = ""
                 metaData.duration = 0
-                metaData.trackId = null
+                metaData.trackId = "/org/mpris/MediaPlayer2/TrackList/NoTrack"
                 return
             }
             metaData.title = nd.audioTitle

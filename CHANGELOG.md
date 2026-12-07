@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.3
+
+- Avoid an MPRIS warning when no track is loaded.
+
 ## 0.1.2
 
 - Expose the player over MPRIS so Sailfish and smartwatch bridges such as
